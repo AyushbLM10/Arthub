@@ -1,7 +1,5 @@
 const artService = require("../services/art.service");
 
-const cloudinaryFileUpload = require("../utilities/cloudinary_file_upload");
-
 const { validateArtData, validateUpdateArtData } = require("../validations/art.validations");
 
 

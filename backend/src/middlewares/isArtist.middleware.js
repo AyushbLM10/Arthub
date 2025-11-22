@@ -3,7 +3,7 @@ const isArtistMiddleware = (req, res, next) => {
     if(!user || !user.isArtist){
         const error = new Error("Access denied.");
         error.status = 403;
-        return err;
+        throw error;
     }
     next();
 }

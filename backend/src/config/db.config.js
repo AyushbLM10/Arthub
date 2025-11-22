@@ -8,3 +8,4 @@ const connectDB = async () => {
         console.error('Database connection failed:');
     }
 }
+module.exports = connectDB;

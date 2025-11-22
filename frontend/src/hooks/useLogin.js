@@ -1,20 +1,22 @@
 import { useMutation } from "@tanstack/react-query"
+import { setSessionStorageData } from "../utilities/sessionStorageService"
 import axios from "axios"
 
-const URL = "http://localhost:4000/api/v1/login"
-
+const URL = process.env.REACT_APP_API_URL
 export const useLogin = () => {
     const { mutate: loginUser, isPending } = useMutation({
         mutationFn: async (data) => {
             try {
-                // const res = await axios.post(URL, data);
                 console.log("USELOGIN = ", data)
-                throw new Error("Hello world")
-                // console.log("res = ", res);
-                // return res.data;
+                const res = await axios.post(`${URL}/auth/login`, data);
+                console.log("Login Response = ", res);
+                setSessionStorageData("accessToken", res.data.accessToken);
+                setSessionStorageData("refreshToken", res.data.refreshToken);
+
+                return res.data;
             } catch (error) {
                 console.error("Login Error")
-                throw new Error(error.message)
+                throw new Error(error.response.data.message || "Login failed");
             }
         },
     })

@@ -1,9 +1,12 @@
-
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { useState, useEffect } from "react";
+import { useLogin } from "../../hooks/useLogin";
+import { useUserStore } from "../../store/userStore";
 
 const Login = () => {
-
+    const navigate = useNavigate();
+    const { loginUser, isPending } = useLogin();
+    const { setUser } = useUserStore();
     const [formdata, setFormData] = useState({
         email: "",
         password: ""
@@ -65,20 +68,24 @@ const Login = () => {
         newValid.isButtonActive = newValid.email && newValid.password;
         setErrors(newErrs);
         setValid(newValid);
-        //className="text-indigo-600 dark:text-indigo-400"
     }
     const handleSubmit = (e) => {
         e.preventDefault();
-        try {
-            console.log("data", formdata);
-            setSuccessMsg(`Form submitted successfully`);
-            setFormData({ email: "", password: "" });
-            setErrors({ email: "", password: "" });
-            setValid({ email: false, password: false });
-        }
-        catch (err) {
-            setErrMsg("Error Occured");
-        }
+        
+        console.log("data", formdata);
+        loginUser(formdata, {
+            onSuccess: (data) => {
+                setSuccessMsg(`Form submitted successfully`);
+                // console.log("setUser = ", data);
+                setUser(data.user);
+                navigate("/");
+            },
+            onError: (error) => {
+                // console.error(error.message);
+                setErrMsg(error.message);
+            }
+        })
+
     }
     return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-50 to-pink-100 dark:from-gray-900 dark:to-gray-800">
@@ -97,14 +104,6 @@ const Login = () => {
                             onChange={handleChange}
                             placeholder="Enter your registered email"
                             className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-transparent bg-white dark:bg-gray-700 text-black dark:text-white"
-
-                        /* {...register("email", {
-                            required: "Email is required",
-                            pattern: {
-                                value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
-                                message: "Please enter a valid email address",
-                            }
-                        })} */
                         />
                         {errors.email && (
                             <p className="text-red-500 dark:text-red-400 text-sm mt-1">{errors.email}</p>
@@ -120,13 +119,6 @@ const Login = () => {
                             onChange={handleChange}
                             placeholder="Enter your password"
                             className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-transparent bg-white dark:bg-gray-700 text-black dark:text-white"
-                        /* {...register("password", {
-                            required: "Password is required",
-                            minLength: {
-                                value: 6,
-                                message: "Password must be at least 6 characters"
-                            }
-                        })} */
                         />
                         {errors.password && (
                             <p className="text-red-500 dark:text-red-400 text-sm mt-1">{errors.password}</p>
@@ -137,17 +129,16 @@ const Login = () => {
                             Don't have an account? Sign up
                         </Link>
                     </div>
-                    <div style={{ textAlign: "center" }}><button
+                    <button
                         type="submit"
-                        // className="w-full bg-indigo-600 dark:bg-indigo-500 text-white py-2 px-4 rounded-md hover:bg-indigo-700 dark:hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:ring-offset-2 transition duration-200"
-                        className="h-12 w-53  px-6 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 text-white" sx={{ color: "white" }}
+                        className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-2 px-4 rounded-md hover:bg-indigo-700 dark:hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:ring-offset-2 transition duration-200"
                         disabled={!valid.isButtonActive}
                     >
                         Login
-                    </button></div>
+                    </button>
                 </form>
-                <div className="text-center">{successmsg && (<span className="w-full text-center text-green-500 dark:text-green-400 text-sm mt-2">{successmsg}</span>)}</div>
-                <div className="text-center">{errMsg && <span className="text-red-500 dark:text-red-400 text-sm mt-1">{errMsg}</span>}</div>
+                <div className="text-center">{successmsg && (<span className="w-full text-center text-green-500 dark:text-green-400 text-lg mt-2">{successmsg}</span>)}</div>
+                <div className="text-center">{errMsg && <span className="text-red-500 dark:text-red-400 text-lg mt-1">{errMsg}</span>}</div>
             </div>
         </div>
     )

@@ -12,7 +12,7 @@ const connectDB = require("./config/db.config");
 
 const morgan = require("morgan");
 
-const requestLogger = require("./utilities/request.logger");
+const requestLogger = require("./utilities/requestLogger");
 
 const errorLogger = require("./utilities/errorLogger");
 

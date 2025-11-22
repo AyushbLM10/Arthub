@@ -1,11 +1,16 @@
 import React from 'react'
 import { useState, useEffect } from 'react';
 import { Card, CardContent, Button } from "@mui/material";
-// import logo from '../../assets/logo.webp'
+import axios from 'axios';
+import CircularProgress from '@mui/material/CircularProgress';
 import { motion } from "framer-motion";
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import SearchIcon from '@mui/icons-material/Search';
+import { useGetArts } from '../../hooks/useArts';
 const Hero = () => {
+    const { data, isError, isLoading, error } = useGetArts()
+    // console.log(data);
+    // console.log("isLoading =", isLoading);
     const [artworksCount, setArtworksCount] = useState(0);
     const [artistsCount, setArtistsCount] = useState(0);
     const [artLoversCount, setArtLoversCount] = useState(0);
@@ -94,15 +99,35 @@ const Hero = () => {
                         </div>
                     </div>
                 </div>
-                {/* Right section */}
+                {/* Right section Containing Images*/}
                 <div className="grid grid-cols-2 gap-4">
-                    {images.map((src, index) => (
-                        <Card key={index} className="rounded-2xl overflow-hidden shadow-md h-48">
-                            <CardContent className="p-0">
-                                <img src={src} alt={`Artwork ${index + 1}`} className="w-full h-full object-cover" />
-                            </CardContent>
-                        </Card>
-                    ))}
+                    {
+                        isLoading ? (
+                            <div className="col-span-2 flex justify-center items-center">
+                                <CircularProgress />
+                            </div>
+                        ) : isError ? (
+                            <div className="col-span-2 text-red-600 flex justify-center items-center">
+                                Failed to load artworks.
+                            </div>
+                        ) : data && data.success && data.data && data.data.length > 0 ? (
+                            data.data.slice(0, 4).map((artwork, index) => (
+                                <Card key={index} className="rounded-2xl overflow-hidden shadow-md p-2">
+                                    <CardContent className="p-0">
+                                        <img
+                                            src={artwork.images[0]}
+                                            alt={`Artwork ${index + 1}`}
+                                            className="w-full h-48 object-cover rounded-lg"
+                                        />
+                                    </CardContent>
+                                </Card>
+                            ))
+                        ) : (
+                            <div className="col-span-2 flex justify-center items-center">
+                                No artworks available.
+                            </div>
+                        )
+                    }
                 </div>
             </div>
         </div>
