@@ -1,0 +1,37 @@
+[
+  {
+    "profileImage": "https://www.bing.com/th/id/OIP.Xbd2-I4vEfcecVmSkNulJwHaE7?w=271&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+    "name": "Aria Moreno",
+    "category": "Painting",
+    "averageRating": 4.8,
+    "totalArtworks": 25
+  },
+  {
+    "profileImage": "https://www.bing.com/th/id/OIP.Xbd2-I4vEfcecVmSkNulJwHaE7?w=271&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+    "name": "Jordan Lee",
+    "category": "Digital Art",
+    "averageRating": 4.6,
+    "totalArtworks": 18
+  },
+  {
+    "profileImage": "https://www.bing.com/th/id/OIP.Xbd2-I4vEfcecVmSkNulJwHaE7?w=271&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+    "name": "Isabella Rossi",
+    "category": "Sculpture",
+    "averageRating": 4.9,
+    "totalArtworks": 32
+  },
+  {
+    "profileImage": "https://www.bing.com/th/id/OIP.Xbd2-I4vEfcecVmSkNulJwHaE7?w=271&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+    "name": "Ethan Kim",
+    "category": "Photography",
+    "averageRating": 4.7,
+    "totalArtworks": 20
+  },
+  {
+    "profileImage": "https://www.bing.com/th/id/OIP.Xbd2-I4vEfcecVmSkNulJwHaE7?w=271&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+    "name": "Olivia Gupta",
+    "category": "Mixed Media",
+    "averageRating": 4.5,
+    "totalArtworks": 15
+  }
+]

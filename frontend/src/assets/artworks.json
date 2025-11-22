@@ -1,0 +1,27 @@
+
+[
+  {
+    "imageUrl": "https://www.bing.com/th/id/OIP.Xbd2-I4vEfcecVmSkNulJwHaE7?w=271&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+    "artistName": "Elena Vasquez",
+    "artName": "Sunset Serenity",
+    "price": 750
+  },
+  {
+    "imageUrl": "https://www.bing.com/th/id/OIP.eXgQmfE-CylXyGs2qusWTAHaFT?w=253&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+    "artistName": "Marcus Chen",
+    "artName": "Urban Reflections",
+    "price": 1200
+  },
+  {
+    "imageUrl": "https://www.bing.com/th/id/OIP.gRs_qZQgQGJtFRxbBZG8OwHaEX?w=309&h=182&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+    "artistName": "Sophia Patel",
+    "artName": "Abstract Dreams",
+    "price": 950
+  },
+  {
+    "imageUrl": "https://www.bing.com/th/id/OIP.16Kz_QFlL9PB9kS5oUjPeQHaE7?w=258&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+    "artistName": "Liam Thompson",
+    "artName": "Nature's Whisper",
+    "price": 600
+  }
+]
