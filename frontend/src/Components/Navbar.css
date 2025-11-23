@@ -1,0 +1,116 @@
+/* Base styles */
+.navbar-appbar {
+  background-color: white;
+  color: black;
+}
+
+.navbar-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+}
+
+/* Left section: hamburger + logo */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Hamburger menu - hidden on large screens */
+.navbar-hamburger {
+  display: none;
+}
+
+/* Logo styling */
+.navbar-logo {
+  font-weight: bold;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Navbar buttons (About Us, Contact Us, etc.) */
+.navbar-nav-buttons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* Profile button wrapper */
+.navbar-profile {
+  display: flex;
+  align-items: center;
+}
+
+/* Theme toggle button */
+.navbar-theme-toggle {
+  display: none;
+}
+
+/* Responsive styles for small and medium screens */
+@media (max-width: 900px) {
+  /* Show hamburger menu */
+  .navbar-hamburger {
+    display: block;
+  }
+
+  /* Hide the nav buttons */
+  .navbar-nav-buttons {
+    display: none;
+  }
+
+  /* Show theme toggle */
+  .navbar-theme-toggle {
+    display: flex;
+    align-items: center;
+    margin-left: 0.5rem;
+  }
+}
+
+/* Make sure profile is always visible */
+@media (max-width: 900px) {
+  .navbar-profile {
+    order: 3;
+  }
+}
+
+/* Add any dark mode overrides if needed */
+body.dark .navbar-appbar {
+  background-color: #1f2937;
+  color: white;
+}
+
+body.dark .navbar-nav-buttons button,
+body.dark .navbar-theme-toggle button,
+body.dark .navbar-profile button {
+  color: white;
+}
+
+/* 
+<div className="navbar-left">
+            <IconButton
+              edge="start"
+              color="inherit"
+              aria-label="menu"
+              onClick={toggleSidebar}
+              className="navbar-hamburger"
+              size="large"
+              sx={{ color: theme === "light" ? "black" : "white" }}
+            >
+              <MenuIcon />
+            </IconButton>
+
+            <Link to="/" className="navbar-logo">
+              <span className="text-purple-500 dark:text-purple-400 transition-colors">
+                ar
+              </span>
+              <span className="bg-gradient-to-r from-purple-500 to-orange-500 bg-clip-text text-transparent">
+                thub
+              </span>
+            </Link>
+          </div> */

@@ -5,12 +5,13 @@ import PaletteIcon from '@mui/icons-material/Palette';
 import CameraAltIcon from '@mui/icons-material/CameraAlt';
 import CategoryIcon from '@mui/icons-material/Category';
 import TagIcon from '@mui/icons-material/Tag';
+
 const Category = () => {
   return (
-    <div className='flex flex-col items-center mt-36'>
+    <div className='flex flex-col items-center mt-20'>
       <h1 className="text-4xl font-bold mb-4">Explore by Category</h1>
       <p className="mb-6">Find the perfect artwork for your collection</p>
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-x-40 gap-y-8">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-10 gap-y-4 md:gap-x-40 md:gap-y-8">
         <div className="p-4 rounded-xl text-center bg-white shadow-md hover:shadow-xl hover:scale-105 hover:bg-gray-50 cursor-pointer transition-all duration-300">
           <div className='flex items-center justify-center bg-gradient-to-r from-pink-400 to-purple-500 hover:from-pink-500 hover:to-purple-600 rounded-xl h-14 w-14 mx-auto mb-2 transition-all duration-300'>
             <BrushIcon sx={{ color: "white" }} />

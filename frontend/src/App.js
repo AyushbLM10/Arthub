@@ -9,6 +9,7 @@ import Signup from './Pages/Auth/Signup'
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import Arts from './Pages/Arts/Arts'
 import Profile from './Pages/Profile/Profile'
+import Community from './Pages/Community/Community'
 
 
 const queryClient = new QueryClient();
@@ -28,6 +29,7 @@ function App() {
             <Route path='/signup' element={<Signup />} />
             <Route path='/arts' element={<Arts />} />
             <Route path='/profile' element={<Profile />} />
+            <Route path='/community' element ={<Community/>}/>
             {/* <Route path='/home'>
               <Route path='/:user/profile'/>
               <Route path='/:user/cart'/>

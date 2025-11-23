@@ -40,15 +40,16 @@ const Hero = () => {
         animateCount(setArtLoversCount, targets.artLovers);
     }, []);
 
-    const images = [
-        "https://www.bing.com/th/id/OIP.Xbd2-I4vEfcecVmSkNulJwHaE7?w=271&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
-        "https://www.bing.com/th/id/OIP.eXgQmfE-CylXyGs2qusWTAHaFT?w=253&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
-        "https://www.bing.com/th/id/OIP.gRs_qZQgQGJtFRxbBZG8OwHaEX?w=309&h=182&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
-        "https://www.bing.com/th/id/OIP.16Kz_QFlL9PB9kS5oUjPeQHaE7?w=258&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
-    ]
+    // const images = [
+    //     "https://www.bing.com/th/id/OIP.Xbd2-I4vEfcecVmSkNulJwHaE7?w=271&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+    //     "https://www.bing.com/th/id/OIP.eXgQmfE-CylXyGs2qusWTAHaFT?w=253&h=181&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+    //     "https://www.bing.com/th/id/OIP.gRs_qZQgQGJtFRxbBZG8OwHaEX?w=309&h=182&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3",
+    //     "https://www.bing.com/th/id/OIP.16Kz_QFlL9PB9kS5oUjPeQHaE7?w=258&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+    // ]
+    
     return (
         <div className="w-full min-h-screen bg-gradient-to-br bg-pink-50 dark:bg-gray-900 p-6 flex flex-col items-center ">
-            <div className="max-w-6xl w-full grid md:grid-cols-2 gap-10 items-center">
+            <div className="w-full max-w-full md:max-w-6xl grid md:grid-cols-2 gap-10 items-center">
                 {/* Left Screen  */}
                 <div className="space-y-6 " >
                     {/* <div>
@@ -71,16 +72,16 @@ const Hero = () => {
                         Buy original artworks directly from talented artists worldwide.
                         Discover, collect and support creativity.
                     </p>
-                    <div className="flex items-center gap-6 mt-4">
-                        {/* Search Bar */}
-                        <div className="relative">
+                    <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 mt-4 w-full max-w-full">
+                        {/* Search Bar */} 
+                        <div className="relative flex-grow w-full sm:w-auto md:w-96">
                             <input
                                 type="search"
                                 placeholder="Search for artworks, artists..."
-                                className="w-80 h-12 pl-10 pr-4 py-4 rounded-xl border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-400 dark:focus:ring-purple-500 bg-white dark:bg-gray-800 text-black dark:text-white" />
+                                className="w-full sm:w-auto md:w-full h-12 pl-10 pr-4 py-4 rounded-xl border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-400 dark:focus:ring-purple-500 bg-white dark:bg-gray-800 text-black dark:text-white" />
                             <SearchIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500" />
                         </div>
-                        <Button className="h-12 w-24  px-6 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 text-white" sx={{ color: "white" }}>
+                        <Button className="h-12 w-full sm:w-24 md:w-32 px-6 py-4 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 text-white" sx={{ color: "white" }}>
                             Search
                         </Button>
                     </div>
@@ -113,11 +114,11 @@ const Hero = () => {
                         ) : data && data.success && data.data && data.data.length > 0 ? (
                             data.data.slice(0, 4).map((artwork, index) => (
                                 <Card key={index} className="rounded-2xl overflow-hidden shadow-md p-2">
-                                    <CardContent className="p-0">
+                                <CardContent className="p-0" sx={{ width: '100%', height: '100%' }}>
                                         <img
                                             src={artwork.images[0]}
                                             alt={`Artwork ${index + 1}`}
-                                            className="w-full h-48 object-cover rounded-lg"
+                                            className="w-full object-cover rounded-lg aspect-square"
                                         />
                                     </CardContent>
                                 </Card>
